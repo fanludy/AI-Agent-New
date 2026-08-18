@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="topbar" th:fragment="nav">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">N</span><span>Neural News</span></a>
+    <div class="nav-links">
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/news}">资讯</a>
+        <a th:href="@{/agent}">AI Agent</a>
+        <a th:href="@{/recommendation/recall}">推荐调试台</a>
+        <a th:href="@{/notifications}" class="notification-link">通知
+            <span class="badge" th:if="${sessionInfo.unread > 0}" th:text="${sessionInfo.unread}">0</span>
+        </a>
+        <a th:href="@{/profile}">我的</a>
+    </div>
+    <div class="user-chip"><span class="status-dot"></span><span th:text="${sessionInfo.phone}">用户</span></div>
+</nav>
+</body>
+</html>

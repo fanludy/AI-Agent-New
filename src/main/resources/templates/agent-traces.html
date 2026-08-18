@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Trace · Neural News</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div th:replace="~{fragments/nav :: nav}"></div><main class="page-shell">
+    <header class="page-header"><div><span class="kicker">TOOL EXECUTION AUDIT</span><h1>Agent Trace</h1><p>这里只记录工具名、输入/输出摘要、耗时和状态；不记录模型私有思维链。</p></div><a class="btn secondary" th:href="@{/agent}">返回 Agent</a></header>
+    <div class="run-filter" th:if="${runId}">当前 Run：<code th:text="${runId}">runId</code></div>
+    <section class="panel table-wrap"><table class="trace-table"><thead><tr><th>Step</th><th>Tool</th><th>Input</th><th>Output / Observation</th><th>Latency</th><th>Status</th><th>Time</th></tr></thead><tbody>
+        <tr th:each="trace : ${traces}"><td th:text="${trace.step}">1</td><td><strong th:text="${trace.toolName}">Tool</strong><a th:if="${runId == null}" th:href="@{/agent/traces(runId=${trace.runId})}">查看 Run</a></td><td><code class="summary" th:text="${trace.inputSummary}"></code></td><td><code class="summary" th:text="${trace.outputSummary}"></code></td><td><span th:text="${trace.latencyMs}">0</span> ms</td><td><span class="status-pill" th:classappend="${trace.success} ? 'ok' : 'fail'" th:text="${trace.success} ? 'SUCCESS' : 'FAILED'">SUCCESS</span></td><td th:text="${trace.timestamp}">时间</td></tr>
+        <tr th:if="${#lists.isEmpty(traces)}"><td colspan="7" class="empty">暂无 Trace</td></tr></tbody></table></section>
+</main></body></html>

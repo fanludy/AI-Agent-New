@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ai-news-agent-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  agent:
+    cooldown-minutes: 0
+    scheduler-enabled: false
+  policy:
+    max-daily-notifications: 5
+    quiet-start: "00:00"
+    quiet-end: "00:00"
+  rag:
+    article-qa-min-similarity: -1.0
+
+logging:
+  level:
+    root: WARN
+    com.example.newsagent: INFO

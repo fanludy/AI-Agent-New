@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首页 · Neural News</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div th:replace="~{fragments/nav :: nav}"></div>
+<main class="page-shell">
+    <section class="hero-panel">
+        <div><div class="eyebrow">PERSONAL INTELLIGENCE BRIEFING</div><h1>早上好，<span th:text="${sessionInfo.phone}">用户</span></h1><p>你的阅读正在形成可检索、可解释、可审计的长期兴趣图谱。</p></div>
+        <form th:action="@{/agent/run}" method="post"><button class="btn primary glow" type="submit">运行一次 AI Agent <span>→</span></button></form>
+    </section>
+    <div class="alert warning" th:if="${featureWarning}" th:text="${featureWarning}"></div>
+    <section class="dashboard-grid">
+        <div class="panel span-2"><div class="section-head"><div><span class="kicker">TODAY</span><h2>今日个性化推荐</h2></div><a th:href="@{/news}">查看全部</a></div>
+            <div class="news-grid compact">
+                <article class="news-card" th:each="item : ${recommendations}">
+                    <div class="tag-row"><span class="tag" th:text="${item.broadCategory}">科技</span><span class="tag accent" th:if="${item.semanticTag != null and !#strings.isEmpty(item.semanticTag) and item.semanticTag != item.broadCategory}" th:text="${item.semanticTag}">AI</span></div>
+                    <h3><a th:href="@{/news/detail(url=${item.url})}" th:text="${item.title}">标题</a></h3><p th:text="${item.description}">摘要</p>
+                    <div class="meta"><span th:text="${item.source}">来源</span><span th:text="${item.publishTime}">时间</span></div>
+                </article>
+                <div class="empty" th:if="${#lists.isEmpty(recommendations)}">暂无可展示新闻，请检查 Provider 配置或清除已屏蔽偏好。</div>
+            </div>
+        </div>
+        <aside class="panel"><div class="section-head"><div><span class="kicker">MEMORY</span><h2>最近兴趣</h2></div></div>
+            <div class="tag-cloud"><span class="interest-chip" th:each="tag : ${recentTags}" th:text="${tag}">标签</span><span class="muted" th:if="${#lists.isEmpty(recentTags)}">阅读新闻后将在这里形成兴趣标签</span></div>
+        </aside>
+        <aside class="panel"><div class="section-head"><div><span class="kicker">DECISION</span><h2>最近推荐理由</h2></div><a th:href="@{/recommendation/recall}">推荐调试台</a></div>
+            <div th:if="${latestDecision}"><p class="decision-preview" th:text="${latestDecision.content}">推荐说明</p><a class="text-link" th:href="@{/recommendation/explanation}">AI 为什么推荐 →</a></div>
+            <div class="empty" th:unless="${latestDecision}">运行一次 Agent 后查看结构化推荐说明。</div>
+        </aside>
+        <aside class="panel span-2"><div class="section-head"><div><span class="kicker">INBOX</span><h2>通知速览</h2></div><a th:href="@{/notifications}">进入通知中心</a></div>
+            <div class="mini-list"><div class="mini-row" th:each="notice : ${notifications}"><span class="status-dot"></span><div><strong th:text="${notice.title}">标题</strong><small th:text="${notice.createdAt}">时间</small></div></div><div class="empty" th:if="${#lists.isEmpty(notifications)}">暂无 Agent 通知</div></div>
+        </aside>
+    </section>
+</main></body></html>

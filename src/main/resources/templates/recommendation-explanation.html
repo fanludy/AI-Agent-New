@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 为什么推荐 · Neural News</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div th:replace="~{fragments/nav :: nav}"></div><main class="page-shell narrow">
+    <header class="page-header"><div><span class="kicker">RECOMMENDATION EXPLANATION</span><h1>AI 为什么推荐</h1><p>展示结构化决策依据，不展示模型私有 Chain-of-Thought。</p></div></header>
+    <section class="panel explanation" th:if="${decision}"><div class="decision-meta"><span>RUN ID</span><code th:text="${decision.runId}">runId</code><span th:text="${decision.createdAt}">时间</span></div>
+        <div class="recall-explanation" th:if="${decision.selectedCandidateId != null}"><div><span>SELECTED CANDIDATE</span><strong th:text="${decision.selectedTitle}">候选标题</strong><code th:text="${decision.selectedCandidateId}">candidateId</code></div><div><span>RECALL SOURCES</span><strong th:text="${decision.recallSources}">来源</strong></div><div><span>MATCHED INTERESTS</span><strong th:text="${#strings.isEmpty(decision.matchedInterests) ? '热点/冷启动候选' : decision.matchedInterests}">兴趣</strong></div><div><span>SCORE BREAKDOWN</span><code th:text="${decision.scoreBreakdownJson}">{}</code></div></div>
+        <pre class="decision-block large" th:text="${decision.content}">推荐说明</pre><a class="btn primary" th:href="@{/agent/traces(runId=${decision.runId})}">查看 AI 决策过程（Tool Trace）</a></section>
+    <section class="panel empty" th:unless="${decision}">尚无推荐决策。请先在 AI Agent 页面手动运行一次。</section>
+</main></body></html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资讯 · Neural News</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><div th:replace="~{fragments/nav :: nav}"></div><main class="page-shell">
+    <header class="page-header"><div><span class="kicker">CURATED FEED</span><h1>智能资讯</h1><p>单击标签切换分类，双击标签刷新该分类的新一批新闻。</p></div><div class="header-actions"><a class="btn secondary" th:href="@{/recommendation/explanation}">AI 为什么推荐</a><a class="btn secondary" th:href="@{/recommendation/recall}">多路召回</a></div></header>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div class="feed-controls"><nav class="category-tabs" aria-label="新闻分类"><a th:each="category : ${categories}" th:href="@{/news(category=${category})}" th:attr="data-refresh-url=@{/news(category=${category},batch=${category == selectedCategory ? nextBatch : 1},refresh=true)}" data-category-tab th:text="${category}" th:title="|单击切换到${category}，双击刷新${category}|" th:classappend="${category == selectedCategory} ? 'active'">全部</a></nav><a class="btn small secondary refresh-feed" th:href="@{/news(category=${selectedCategory},batch=${nextBatch},refresh=true)}">↻ 换一批</a></div>
+    <div class="feed-refresh-note" th:if="${feedRefreshed}"><span class="refresh-dot"></span><span th:text="|已刷新“${selectedCategory}”推荐 · 第 ${selectedBatch} 批|">已刷新推荐</span></div>
+    <section class="news-grid">
+        <article class="news-card" th:each="item : ${news}">
+            <div class="tag-row"><span class="tag" th:text="${item.broadCategory}">科技</span><span class="tag accent" th:if="${item.semanticTag != null and !#strings.isEmpty(item.semanticTag) and item.semanticTag != item.broadCategory}" th:text="${item.semanticTag}">AI</span></div>
+            <h2><a th:href="@{/news/detail(url=${item.url},returnCategory=${selectedCategory},returnBatch=${selectedBatch})}" th:text="${item.title}">新闻标题</a></h2><p th:text="${item.description}">摘要</p>
+            <div class="meta"><span th:text="${item.source}">来源</span><span th:text="${item.publishTime}">时间</span></div>
+            <div class="card-actions"><a class="btn small primary" th:href="@{/news/detail(url=${item.url},returnCategory=${selectedCategory},returnBatch=${selectedBatch})}">查看详情</a>
+                <form th:if="${item.semanticTag != null and !#strings.isEmpty(item.semanticTag) and item.semanticTag != item.broadCategory}" th:action="@{/news/dislike}" method="post"><input type="hidden" name="keyword" th:value="${item.semanticTag}"><input type="hidden" name="broadCategory" th:value="${item.broadCategory}"><input type="hidden" name="title" th:value="${item.title}"><input type="hidden" name="description" th:value="${item.description}"><input type="hidden" name="returnCategory" th:value="${selectedCategory}"><button class="btn small ghost danger" type="submit">不感兴趣</button></form>
+            </div>
+        </article><div class="empty panel" th:if="${#lists.isEmpty(news)}">没有可展示的资讯。</div>
+    </section>
+</main><script th:src="@{/js/news.js}"></script></body></html>

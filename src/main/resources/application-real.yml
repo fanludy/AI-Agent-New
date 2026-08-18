@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/ai-news-agent-real;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:}
+    url: https://api.deepseek.com/chat/completions
+    model: deepseek-v4-flash
+  embedding:
+    api-key: ${EMBEDDING_API_KEY:}
+    url: https://open.bigmodel.cn/api/paas/v4/embeddings
+    model: embedding-3
+  news:
+    api-key: ${TIANAPI_KEY:}
+    url: https://apis.tianapi.com/generalnews/index
+
+logging:
+  level:
+    com.example.newsagent: INFO

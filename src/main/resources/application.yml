@@ -1,0 +1,89 @@
+spring:
+  profiles:
+    default: dev
+  thymeleaf:
+    cache: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  agent:
+    max-steps: 6
+    cooldown-minutes: 10
+    scheduler-enabled: false
+    cron: "0 0 */12 * * *"
+  policy:
+    max-daily-notifications: 5
+    quiet-start: "00:00"
+    quiet-end: "08:00"
+  rag:
+    chunk-size: 600
+    chunk-overlap: 100
+    natural-boundary-window: 120
+    article-qa-top-k: 3
+    article-qa-min-similarity: 0.45
+    agent-memory-top-k: 3
+    agent-memory-min-similarity: 0.55
+    related-memory-top-k: 3
+    related-memory-min-similarity: 0.55
+    memory-trigger-similarity: 0.62
+  tagging:
+    enabled: true
+    batch-size: 12
+    high-confidence: 0.82
+    min-confidence: 0.55
+    timeout-millis: 4000
+    max-description-length: 320
+  recommendation:
+    recall:
+      enabled: true
+      recent-memory-limit: 20
+      recent-topic-limit: 4
+      per-topic-limit: 5
+      recent-recall-limit: 12
+      recent-half-life-hours: 168
+      semantic-top-k: 10
+      semantic-min-similarity: 0.25
+      current-pool-size: 40
+      current-pool-ttl-seconds: 300
+      news-search-ttl-seconds: 180
+      exploration-topic-count: 4
+      exploration-recall-limit: 8
+      exploration-ttl-minutes: 30
+      hot-fresh-limit: 10
+      hot-fresh-half-life-hours: 48
+      candidate-limit: 20
+      final-top-k: 5
+      personalized-head-size: 6
+      feed-size: 20
+      min-personalized-score: 0.10
+      filter-recently-read: true
+      read-exclusion-hours: 72
+      exposure-window-minutes: 30
+      exposure-penalty-weight: 0.12
+      vector-warmup-limit: 6
+      channel-timeout-millis: 1000
+      overall-timeout-millis: 1500
+      executor-core-size: 4
+      executor-max-size: 4
+      executor-queue-capacity: 32
+      trace-enabled: true
+      trace-retention-days: 14
+      trace-cleanup-cron: "0 40 3 * * *"
+      recent-interest-weight: 0.35
+      semantic-weight: 0.30
+      exploration-weight: 0.12
+      hot-fresh-weight: 0.15
+      freshness-weight: 0.08
+      multi-hit-bonus: 0.08
+      max-per-semantic-tag: 2
+      max-per-broad-category: 3
